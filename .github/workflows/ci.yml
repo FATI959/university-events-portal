@@ -1,0 +1,112 @@
+# Nom du workflow affiché dans l'onglet "Actions" de GitHub
+name: CI - Validate University Events Portal
+
+# Événements qui déclenchent automatiquement ce workflow
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+# Liste des tâches (jobs) à exécuter
+jobs:
+  validate-project:
+    name: Check files, HTML, CSS & JavaScript
+    # Machine virtuelle gratuite fournie par GitHub (Linux Ubuntu)
+    runs-on: ubuntu-latest
+
+    steps:
+      # Étape 1 : Télécharger le code du dépôt sur la machine GitHub
+      - name: Checkout repository code
+        uses: actions/checkout@v4
+
+      # Étape 2 : Vérifier que tous les fichiers essentiels existent
+      - name: Verify required files exist
+        run: |
+          required_files=(
+            "index.html"
+            "css/style.css"
+            "js/events.js"
+            "js/main.js"
+            "assets/images/event-fallback.svg"
+            "assets/images/favicon.svg"
+            "README.md"
+          )
+
+          for file in "${required_files[@]}"; do
+            if [ ! -f "$file" ]; then
+              echo "ERROR: Required file is missing -> $file"
+              exit 1
+            fi
+            echo "OK: Found $file"
+          done
+
+      # Étape 3 : Vérifier la structure minimale de index.html et ses liens locaux
+      - name: Validate HTML structure and local asset links
+        run: |
+          grep -qi "<!DOCTYPE html>" index.html || { echo "ERROR: Missing DOCTYPE in index.html"; exit 1; }
+          grep -q "css/style.css" index.html || { echo "ERROR: index.html does not link css/style.css"; exit 1; }
+          grep -q "js/events.js" index.html || { echo "ERROR: index.html does not load js/events.js"; exit 1; }
+          grep -q "js/main.js" index.html || { echo "ERROR: index.html does not load js/main.js"; exit 1; }
+          grep -q 'id="events-grid"' index.html || { echo "ERROR: Missing #events-grid container"; exit 1; }
+          echo "OK: index.html structure and asset links are valid."
+
+      # Étape 4 : Vérifier que le fichier CSS n'est pas vide
+      - name: Check CSS file is not empty
+        run: |
+          if [ ! -s "css/style.css" ]; then
+            echo "ERROR: css/style.css is empty!"
+            exit 1
+          fi
+          echo "OK: css/style.css is present and non-empty."
+
+      # Étape 5 : Installer Node.js pour vérifier la syntaxe JavaScript
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      # Étape 6 : Vérifier qu'il n'y a aucune erreur de syntaxe dans les fichiers JS
+      - name: Validate JavaScript syntax
+        run: |
+          node --check js/events.js
+          node --check js/main.js
+          echo "OK: JavaScript syntax is valid."
+
+      # Étape 7 : Vérifier que chaque événement dans js/events.js possède tous ses champs
+      - name: Validate university events data
+        run: |
+          node -e '
+            const fs = require("fs");
+            const vm = require("vm");
+            const sandbox = {};
+            const code = fs.readFileSync("js/events.js", "utf8");
+            vm.runInNewContext(code + "\nthis.__events = UNIVERSITY_EVENTS;", sandbox);
+            const events = sandbox.__events;
+
+            if (!Array.isArray(events) || events.length === 0) {
+              throw new Error("UNIVERSITY_EVENTS must be a non-empty array.");
+            }
+
+            const requiredFields = [
+              "title",
+              "category",
+              "date",
+              "location",
+              "image",
+              "imageAlt",
+              "shortDescription"
+            ];
+
+            for (const eventItem of events) {
+              for (const field of requiredFields) {
+                if (!eventItem[field]) {
+                  throw new Error(`Missing field "${field}" in event ID ${eventItem.id}`);
+                }
+              }
+            }
+
+            console.log(`OK: ${events.length} university events validated successfully.`);
+          '
