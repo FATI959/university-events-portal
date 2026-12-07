@@ -1,0 +1,9 @@
+# Fichiers système Windows / macOS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Fichiers temporaires et éditeurs
+*.log
+.vscode/
+.idea/

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Permet au site de s'adapter correctement aux écrans mobiles et tablettes -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Discover AI conferences, Data Science workshops, Cloud Computing events, Hackathons, and Programming sessions across campus."
+  />
+  <title>UniTech Events | University Events Portal</title>
+
+  <!-- Petite icône affichée dans l'onglet du navigateur (favicon) -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+
+  <!-- Polices modernes Google Fonts (avec polices système de secours si hors-ligne) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Lien vers notre feuille de style CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- =========================================================
+       1. BARRE DE NAVIGATION (HEADER)
+       ========================================================= -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <!-- Logo du portail -->
+      <a href="#top" class="brand" aria-label="UniTech Events Home">
+        <span class="brand-icon" aria-hidden="true">🎓</span>
+        <span class="brand-text">
+          <span class="brand-name">UniTech</span>
+          <span class="brand-tagline">Events Portal</span>
+        </span>
+      </a>
+
+      <!-- Bouton menu hamburger (visible uniquement sur mobile) -->
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <!-- Liens de navigation -->
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="#top" class="nav-link active">Home</a></li>
+          <li><a href="#events" class="nav-link">Events</a></li>
+          <li><a href="#highlights" class="nav-link">Campus Tracks</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+        </ul>
+        <a href="#events" class="btn btn-primary btn-sm nav-cta">Explore Events</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         2. SECTION HERO (BANNIÈRE D'ACCUEIL)
+         ========================================================= -->
+    <section class="hero" aria-labelledby="hero-title">
+      <!-- Image d'arrière-plan avec voile sombre pour garder le texte très lisible -->
+      <div class="hero-overlay" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <span class="hero-pill">
+          <span class="pill-dot" aria-hidden="true"></span>
+          Academic Year 2026–2027 • Open to All Students
+        </span>
+
+        <h1 class="hero-title" id="hero-title">
+          Discover Academic &amp; Technology Events Across Campus
+        </h1>
+
+        <p class="hero-subtitle">
+          Join Artificial Intelligence conferences, hands-on Data Science workshops,
+          Cloud Computing labs, 48-hour Hackathons, tech seminars, and university open days.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#events" class="btn btn-primary btn-lg">
+            Explore Events
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="#highlights" class="btn btn-outline-light btn-lg">
+            Why Participate?
+          </a>
+        </div>
+
+        <!-- Chiffres clés de la plateforme -->
+        <div class="hero-stats" aria-label="Platform highlights">
+          <div class="stat-item">
+            <span class="stat-value" id="stat-total-events">10+</span>
+            <span class="stat-label">Upcoming Events</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">5</span>
+            <span class="stat-label">Core Tech Tracks</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">100%</span>
+            <span class="stat-label">Free for Students</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. SECTION ÉVÉNEMENTS (RECHERCHE, FILTRES ET CARTES)
+         ========================================================= -->
+    <section class="events-section" id="events" aria-labelledby="events-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Campus Calendar</span>
+          <h2 class="section-title" id="events-heading">Upcoming University Events</h2>
+          <p class="section-description">
+            Search by keyword or filter by track to find conferences, workshops,
+            seminars, open days, and hackathons tailored to your studies.
+          </p>
+        </div>
+
+        <!-- Barre d'outils : Recherche + Filtres par catégorie -->
+        <div class="controls-panel">
+          <!-- Barre de recherche -->
+          <div class="search-wrapper">
+            <label for="search-input" class="sr-only">Search events</label>
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input
+              type="search"
+              id="search-input"
+              class="search-input"
+              placeholder="Search by title, topic, location, or keyword (e.g., AI, Python, Cloud)..."
+              autocomplete="off"
+            />
+            <button
+              type="button"
+              id="clear-search"
+              class="clear-search-btn"
+              aria-label="Clear search"
+              hidden
+            >
+              ✕
+            </button>
+          </div>
+
+          <!-- Boutons de filtre par catégorie -->
+          <div
+            class="filter-bar"
+            id="category-filters"
+            role="group"
+            aria-label="Filter events by category"
+          >
+            <button type="button" class="filter-btn active" data-category="All" aria-pressed="true">
+              All Events
+            </button>
+            <button type="button" class="filter-btn" data-category="AI" aria-pressed="false">
+              AI
+            </button>
+            <button type="button" class="filter-btn" data-category="Data Science" aria-pressed="false">
+              Data Science
+            </button>
+            <button type="button" class="filter-btn" data-category="Cloud Computing" aria-pressed="false">
+              Cloud Computing
+            </button>
+            <button type="button" class="filter-btn" data-category="Hackathons" aria-pressed="false">
+              Hackathons
+            </button>
+            <button type="button" class="filter-btn" data-category="Programming" aria-pressed="false">
+              Programming
+            </button>
+          </div>
+        </div>
+
+        <!-- Compteur de résultats dynamique -->
+        <div class="results-meta">
+          <p id="results-count" class="results-count" aria-live="polite">
+            Loading events...
+          </p>
+        </div>
+
+        <!-- Grille où JavaScript va générer toutes les cartes d'événements -->
+        <div class="events-grid" id="events-grid">
+          <!-- Les cartes d'événements sont injectées ici par js/main.js -->
+        </div>
+
+        <!-- Message affiché si aucun événement ne correspond à la recherche -->
+        <div class="empty-state" id="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">🗓️</div>
+          <h3>No matching events found</h3>
+          <p>
+            Try another keyword or switch back to all categories to explore every campus event.
+          </p>
+          <button type="button" class="btn btn-primary" id="reset-filters-btn">
+            Reset Search &amp; Filters
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. SECTION POINTS FORTS & FORMATS D'ÉVÉNEMENTS
+         ========================================================= -->
+    <section class="highlights-section" id="highlights" aria-labelledby="highlights-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Student Experience</span>
+          <h2 class="section-title" id="highlights-heading">Built for Learning &amp; Innovation</h2>
+          <p class="section-description">
+            From research seminars to campus open days, every event is designed to bridge
+            academic theory and real-world engineering skills.
+          </p>
+        </div>
+
+        <div class="highlights-grid">
+          <article class="highlight-card">
+            <div class="highlight-icon" aria-hidden="true">🤖</div>
+            <h3>Conferences &amp; Tech Seminars</h3>
+            <p>
+              Meet professors, researchers, and industry engineers presenting breakthroughs
+              in AI, Cloud architecture, and modern software systems.
+            </p>
+          </article>
+
+          <article class="highlight-card">
+            <div class="highlight-icon" aria-hidden="true">💻</div>
+            <h3>Hands-On Workshops</h3>
+            <p>
+              Practice Python, Data Science pipelines, and full-stack programming through
+              guided lab sessions open to beginners and advanced students.
+            </p>
+          </article>
+
+          <article class="highlight-card">
+            <div class="highlight-icon" aria-hidden="true">🚀</div>
+            <h3>Hackathons &amp; Open Days</h3>
+            <p>
+              Collaborate in multidisciplinary teams, prototype real products over a weekend,
+              and tour university innovation labs during campus open days.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. SECTION À PROPOS (ABOUT)
+         ========================================================= -->
+    <section class="about-section" id="about" aria-labelledby="about-heading">
+      <div class="container about-box">
+        <div class="about-text">
+          <span class="section-eyebrow">About the Portal</span>
+          <h2 id="about-heading">One Central Hub for Campus Tech Life</h2>
+          <p>
+            The University Events Portal brings together faculty departments, student tech clubs,
+            and research labs in one clean, accessible platform. Whether you are preparing your
+            first coding workshop or looking for your next hackathon team, everything starts here.
+          </p>
+        </div>
+        <div class="about-action">
+          <a href="#events" class="btn btn-primary btn-lg">Browse All Events</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       6. PIED DE PAGE (FOOTER)
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand brand-footer">
+          <span class="brand-icon" aria-hidden="true">🎓</span>
+          <span class="brand-text">
+            <span class="brand-name">UniTech</span>
+            <span class="brand-tagline">Events Portal</span>
+          </span>
+        </a>
+        <p class="footer-description">
+          Official student portal for academic conferences, tech seminars,
+          hands-on workshops, hackathons, and university open days.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#top">Home</a></li>
+          <li><a href="#events">All Events</a></li>
+          <li><a href="#highlights">Campus Tracks</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Popular Tracks</h4>
+        <ul>
+          <li><a href="#events" data-footer-category="AI">Artificial Intelligence</a></li>
+          <li><a href="#events" data-footer-category="Data Science">Data Science</a></li>
+          <li><a href="#events" data-footer-category="Cloud Computing">Cloud Computing</a></li>
+          <li><a href="#events" data-footer-category="Hackathons">Hackathons</a></li>
+          <li><a href="#events" data-footer-category="Programming">Programming</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Campus Office</h4>
+        <ul>
+          <li>Innovation &amp; Tech Center, Hall A</li>
+          <li>Mon – Fri • 09:00 – 18:00</li>
+          <li>events@unitech-campus.edu</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="current-year">2026</span> UniTech University Events Portal. Built with HTML5, CSS3 &amp; Vanilla JavaScript.</p>
+      <a href="#top" class="back-to-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       7. FENÊTRE MODALE DE DÉTAILS D'UN ÉVÉNEMENT
+       ========================================================= -->
+  <div
+    class="modal-backdrop"
+    id="event-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    hidden
+  >
+    <div class="modal-dialog" role="document">
+      <button
+        type="button"
+        class="modal-close"
+        id="modal-close-btn"
+        aria-label="Close event details"
+      >
+        ✕
+      </button>
+
+      <div class="modal-media">
+        <img id="modal-image" src="assets/images/event-fallback.svg" alt="" />
+        <span class="category-badge modal-badge" id="modal-category">Category</span>
+      </div>
+
+      <div class="modal-body">
+        <div class="modal-meta-row">
+          <span class="modal-format" id="modal-format">Workshop</span>
+          <span class="modal-seats" id="modal-seats">Open Registration</span>
+        </div>
+
+        <h2 class="modal-title" id="modal-title">Event Title</h2>
+
+        <div class="modal-info-grid">
+          <div class="modal-info-item">
+            <span class="info-label">📅 Date &amp; Time</span>
+            <span class="info-value" id="modal-date">Date</span>
+          </div>
+          <div class="modal-info-item">
+            <span class="info-label">📍 Location</span>
+            <span class="info-value" id="modal-location">Location</span>
+          </div>
+          <div class="modal-info-item">
+            <span class="info-label">🎙️ Organizer / Speaker</span>
+            <span class="info-value" id="modal-organizer">Organizer</span>
+          </div>
+          <div class="modal-info-item">
+            <span class="info-label">🎯 Level</span>
+            <span class="info-value" id="modal-level">All Levels</span>
+          </div>
+        </div>
+
+        <div class="modal-description-block">
+          <h3>About this event</h3>
+          <p id="modal-description">Full event description.</p>
+        </div>
+
+        <div class="modal-tags" id="modal-tags" aria-label="Event topics">
+          <!-- Mots-clés ajoutés dynamiquement par JavaScript -->
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-primary" id="modal-register-btn">
+            Save My Seat
+          </button>
+          <button type="button" class="btn btn-secondary" id="modal-close-secondary">
+            Close
+          </button>
+        </div>
+
+        <p class="register-feedback" id="register-feedback" role="status" aria-live="polite" hidden></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       8. SCRIPTS JAVASCRIPT (ORDRE IMPORTANT !)
+       events.js d'abord (les données), puis main.js (la logique)
+       ========================================================= -->
+  <script src="js/events.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
