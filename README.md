@@ -87,4 +87,32 @@ university-events-portal/
 
 ## Live Demo
 
-- **Production URL (Azure Static Web Apps)**: *(To be added after Phase 6 deployment)*
+- **Production URL (Azure Static Web Apps)**: *https://main.d32vfpezvbnlrn.amplifyapp.com/*
+
+
+---
+
+## How the Application Works
+
+The portal separates **data** from **logic**, which keeps the code easy to
+maintain and makes adding a new event a one-file change:
+
+1. **Data** — `js/events.js` stores every campus event as a structured
+   object (title, category, date, location, organizer, level, seats, image,
+   and descriptions) in the `UNIVERSITY_EVENTS` array.
+2. **Rendering** — when the page loads, `js/main.js` reads that array and
+   generates one event card per event inside the events grid of `index.html`.
+3. **Search & filters** — typing in the search bar or clicking a category
+   button re-filters the array in real time (matching title, topic,
+   location, organizer, and keywords) and re-renders only the matching
+   cards, with a live results counter and an empty state when nothing matches.
+4. **Event details** — clicking **View Details** opens a modal populated
+   from the selected event object, including its topic tags.
+5. **Save My Seat** — saving an event stores its ID in the browser's
+   `localStorage`, so the student's selection is remembered on their next
+   visit without needing an account or a backend server.
+
+Because the whole application is static (HTML5, CSS3, and Vanilla
+JavaScript), it can be hosted on a cloud static-hosting service such as
+Microsoft Azure Static Web Apps, while GitHub Actions automatically
+validates every change pushed to the repository (CI).
