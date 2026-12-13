@@ -112,7 +112,7 @@ maintain and makes adding a new event a one-file change:
    `localStorage`, so the student's selection is remembered on their next
    visit without needing an account or a backend server.
 
-Because the whole application is static (HTML5, CSS3, and Vanilla
+Because the whole application is only static (HTML5, CSS3, and Vanilla
 JavaScript), it can be hosted on a cloud static-hosting service such as
 Microsoft Azure Static Web Apps, while GitHub Actions automatically
 validates every change pushed to the repository (CI).
