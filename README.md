@@ -87,7 +87,7 @@ university-events-portal/
 
 ## Live Demo
 
-- **Production URL (Azure Static Web Apps)**: *https://main.d32vfpezvbnlrn.amplifyapp.com/*
+- **Production URL (AWS Static Web Apps)**: *https://main.d32vfpezvbnlrn.amplifyapp.com/*
 
 
 ---
