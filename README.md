@@ -1,6 +1,6 @@
 # UniTech — University Events Portal
 
-A modern, responsive web application where university students can discover academic and technology events across campus, built with **HTML5, CSS3, and Vanilla JavaScript**, validated with **GitHub Actions (CI)**, and deployed to **Microsoft Azure Static Web Apps (CD)**.
+A modern, responsive web application where university students can discover academic and technology events across campus, built with **HTML5, CSS3, and Vanilla JavaScript**, validated with **GitHub Actions (CI)**, and deployed to **AWS Amplify Hosting (CD)**.
 
 ---
 
@@ -24,8 +24,8 @@ A modern, responsive web application where university students can discover acad
 | Styling | CSS3 (Flexbox, CSS Grid, Custom Properties, Responsive Media Queries) |
 | Interactivity | Vanilla JavaScript (ES6+, DOM API, `localStorage`) |
 | Version Control | Git & GitHub |
-| CI/CD Automation | GitHub Actions |
-| Cloud Hosting | Microsoft Azure Static Web Apps (Free Tier) |
+| CI Automation | GitHub Actions |
+| CD / Cloud Hosting | AWS Amplify Hosting (GitHub integration) |
 
 ---
 
@@ -37,12 +37,14 @@ Local Machine (HTML5 / CSS3 / JS + Git)
         ▼  git push
 GitHub Repository (main branch)
         │
-        ├──▶ GitHub Actions (CI): Validates required files, HTML links, CSS & JS syntax
+        ├──▶ GitHub Actions (CI): Validates required files, HTML links,
+        │    CSS & JS syntax, and event data
         │
-        └──▶ GitHub Actions (CD): Deploys automatically to Microsoft Azure
-                │
-                ▼
-Microsoft Azure Static Web Apps (Public HTTPS Website)
+        └──▶ AWS Amplify Hosting: publishes the static website
+                 │
+                 ▼
+        Public HTTPS Website
+        (main.d32vfpezvbnlrn.amplifyapp.com)
 ```
 
 ---
@@ -87,7 +89,7 @@ university-events-portal/
 
 ## Live Demo
 
-- **Production URL (AWS Static Web Apps)**: *https://main.d32vfpezvbnlrn.amplifyapp.com/*
+- **Production URL (AWS Amplify Hosting)**: *https://main.d32vfpezvbnlrn.amplifyapp.com/*
 
 
 ---
@@ -113,6 +115,6 @@ maintain and makes adding a new event a one-file change:
    visit without needing an account or a backend server.
 
 Because the whole application is only static (HTML5, CSS3, and Vanilla
-JavaScript), it can be hosted on a cloud static-hosting service such as
-Microsoft Azure Static Web Apps, while GitHub Actions automatically
-validates every change pushed to the repository (CI).
+JavaScript), it is hosted on AWS Amplify Hosting, a managed cloud static-hosting
+service, while GitHub Actions automatically validates every change
+pushed to the repository (CI).
